@@ -1,0 +1,3 @@
+# This directory is above the document root and should never be reachable.
+# If a misconfiguration ever exposes it, this refuses the request anyway.
+Require all denied

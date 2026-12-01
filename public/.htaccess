@@ -1,0 +1,29 @@
+# Every request that is not a real file goes to index.php, which is what lets
+# the application use readable paths such as /student/tickets/12 instead of
+# query strings. Requires mod_rewrite, which XAMPP enables by default.
+#
+# RewriteBase is deliberately not set. Without it a relative substitution is
+# resolved against the directory this file sits in, which is correct whether
+# the project is served from a virtual host root or from a folder such as
+# htdocs/helpdesk. Setting it to / sends the request to the server root
+# instead, and every page 404s.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+<IfModule mod_dir.c>
+    DirectoryIndex index.php
+</IfModule>
+
+# No directory listings.
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "same-origin"
+</IfModule>

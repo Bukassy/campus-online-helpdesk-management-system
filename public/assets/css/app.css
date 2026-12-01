@@ -1,0 +1,442 @@
+/* Campus Online Help Desk
+   Layered over Bootstrap 5.3.2. Mobile first, because the questionnaire in
+   Appendix A found most students would reach the system from a telephone. */
+
+:root {
+  --ink:    #0F3D3E;
+  --deep:   #17595B;
+  --pale:   #AFC9C8;
+  --mist:   #E7F0EF;
+  --sand:   #F6EFE3;
+  --ochre:  #C9761A;
+  --body:   #43585B;
+  --line:   #DCE5E4;
+  --paper:  #FBFCFC;
+}
+
+body {
+  background: var(--paper);
+  color: var(--body);
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.95rem;
+}
+
+h1, h2, h3, h4, h5, .h-ink { color: var(--ink); }
+a { color: var(--deep); }
+a:hover { color: var(--ink); }
+
+/* ------------------------------------------------------------- shell */
+.topbar {
+  background: var(--ink);
+  color: #fff;
+  padding: 0.65rem 1rem;
+}
+.topbar a { color: #fff; text-decoration: none; }
+.topbar .brand { font-weight: 600; letter-spacing: 0.01em; }
+.topbar .brand small {
+  display: block; font-weight: 400; font-size: 0.72rem;
+  color: var(--pale); letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+.sidebar {
+  background: #fff;
+  border-right: 1px solid var(--line);
+  min-height: calc(100vh - 56px);
+  padding: 1.1rem 0.75rem;
+}
+.sidebar .nav-link {
+  color: var(--body);
+  border-radius: 7px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.15rem;
+  font-weight: 500;
+}
+.sidebar .nav-link:hover { background: var(--mist); color: var(--ink); }
+.sidebar .nav-link.active { background: var(--ink); color: #fff; }
+.sidebar .nav-head {
+  font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: #8fa3a5; padding: 0.9rem 0.75rem 0.35rem;
+}
+
+.content { padding: 1.5rem 1.25rem 3rem; }
+@media (min-width: 992px) { .content { padding: 1.75rem 2rem 3rem; } }
+
+.page-title { font-size: 1.45rem; font-weight: 600; margin-bottom: 0.15rem; }
+.page-sub { color: #7b8e90; font-size: 0.88rem; }
+
+/* ------------------------------------------------------------- cards */
+.card-flat {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.card-flat .card-header {
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--ink);
+  padding: 0.8rem 1rem;
+}
+
+.stat {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  height: 100%;
+}
+.stat .n {
+  font-size: 1.9rem; font-weight: 600; color: var(--ink); line-height: 1.1;
+}
+.stat .k {
+  font-size: 0.78rem; color: #7b8e90; text-transform: uppercase;
+  letter-spacing: 0.06em; margin-top: 0.25rem;
+}
+.stat.accent { background: var(--sand); border-color: #EADFCB; }
+.stat.accent .n { color: var(--ochre); }
+
+/* ------------------------------------------------------------- chips */
+.chip {
+  display: inline-block; padding: 0.18rem 0.6rem; border-radius: 999px;
+  font-size: 0.74rem; font-weight: 600; letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.chip-pending  { background: #FDF0DC; color: #96570F; }
+.chip-progress { background: #DCEAF7; color: #1B5584; }
+.chip-resolved { background: #DCF0E4; color: #1C6A3E; }
+.chip-closed   { background: #E8EBEB; color: #5A6A6B; }
+.chip-high     { background: #FBE2E0; color: #9B2C25; }
+.chip-medium   { background: #FDF0DC; color: #96570F; }
+.chip-low      { background: #E8EBEB; color: #5A6A6B; }
+.chip-code {
+  background: var(--mist); color: var(--ink);
+  font-family: ui-monospace, "Consolas", monospace; letter-spacing: 0.03em;
+}
+
+/* ------------------------------------------------------------ tables */
+.table-clean { margin-bottom: 0; }
+.table-clean > thead > tr > th {
+  background: var(--mist); color: var(--ink);
+  font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em;
+  font-weight: 600; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.table-clean > tbody > tr > td { vertical-align: middle; }
+.table-clean > tbody > tr:hover { background: #F6FAFA; }
+.ticket-subject { color: var(--ink); font-weight: 600; text-decoration: none; }
+.ticket-subject:hover { text-decoration: underline; }
+
+/* ------------------------------------------------------------ thread */
+.msg { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
+.avatar {
+  flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--deep); color: #fff; font-size: 0.74rem; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+.avatar.student { background: var(--ochre); }
+.avatar.system  { background: #93A6A8; }
+.msg-body {
+  flex: 1; background: #fff; border: 1px solid var(--line);
+  border-radius: 10px; padding: 0.7rem 0.9rem;
+}
+.msg-body.internal { background: var(--sand); border-color: #EADFCB; }
+.msg-body.system   { background: var(--mist); border-color: var(--pale); font-size: 0.86rem; }
+.msg-meta { font-size: 0.76rem; color: #7b8e90; margin-bottom: 0.2rem; }
+.msg-meta strong { color: var(--ink); }
+
+/* -------------------------------------------------------------- misc */
+.btn-ink { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-ink:hover { background: var(--deep); border-color: var(--deep); color: #fff; }
+.btn-ochre { background: var(--ochre); border-color: var(--ochre); color: #fff; }
+.btn-ochre:hover { background: #AC6415; border-color: #AC6415; color: #fff; }
+
+.suggest {
+  background: var(--mist); border: 1px solid var(--pale);
+  border-radius: 10px; padding: 0.85rem 1rem; margin-top: 0.6rem;
+}
+.suggest .s-title { font-size: 0.78rem; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--ink); font-weight: 600; margin-bottom: 0.5rem; }
+.suggest a { display: block; color: var(--ink); font-weight: 600;
+  text-decoration: none; margin-bottom: 0.1rem; }
+.suggest a:hover { text-decoration: underline; }
+.suggest .s-prev { font-size: 0.82rem; color: var(--body); margin-bottom: 0.6rem; }
+
+/* CSS-only bars for the analytics page: no charting library, which keeps the
+   page inside the 500 kilobyte budget of NFR-02. */
+.bar-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.55rem; }
+.bar-label { flex: 0 0 38%; font-size: 0.85rem; color: var(--ink); }
+.bar-track { flex: 1; background: var(--mist); border-radius: 4px; height: 18px; }
+.bar-fill  { background: var(--deep); height: 100%; border-radius: 4px; min-width: 2px; }
+.bar-fill.alt { background: var(--ochre); }
+.bar-value { flex: 0 0 3.2rem; text-align: right; font-weight: 600; color: var(--ink);
+  font-size: 0.85rem; }
+
+.auth-wrap { min-height: 100vh; display: flex; align-items: center;
+  padding: 2.5rem 0;      /* a card taller than the screen would otherwise
+                             lose its top edge to the centring above */
+  background: linear-gradient(140deg, var(--ink) 0%, var(--deep) 60%, #1F6E6B 100%); }
+.auth-card { background: #fff; border-radius: 14px; padding: 2rem 1.9rem;
+  box-shadow: 0 18px 50px rgba(5, 35, 35, 0.28); }
+.auth-brand { color: #fff; }
+.auth-brand h1 { color: #fff; font-weight: 600; font-size: 1.9rem; line-height: 1.25; }
+.auth-brand p { color: var(--pale); }
+.auth-points { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.auth-points li { color: #DCE9E8; padding-left: 1.4rem; position: relative;
+  margin-bottom: 0.6rem; font-size: 0.92rem; }
+.auth-points li::before { content: ""; position: absolute; left: 0; top: 0.5rem;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--ochre); }
+
+.form-label { font-weight: 600; color: var(--ink); font-size: 0.85rem; }
+.form-text { font-size: 0.8rem; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--pale); box-shadow: 0 0 0 0.2rem rgba(23, 89, 91, 0.12);
+}
+.empty { text-align: center; padding: 2.5rem 1rem; color: #8fa3a5; }
+.footer-note { font-size: 0.8rem; color: #93A6A8; }
+
+/* ------------------------------------------- the three workspaces apart
+   A student logging a complaint, an officer working a queue and an
+   administrator configuring the system are doing different jobs. The shell
+   is one template, so the role written on the body by main.php is what
+   tells them apart: the bar changes colour, the active navigation item
+   follows it, and a band under the bar carries the role's accent. Nobody
+   should have to read the heading to know which account they are in. */
+body[data-role="Agent"] .topbar { background: #123E55; }
+body[data-role="Admin"] .topbar { background: #2A2A33; }
+
+body[data-role="Agent"] .sidebar .nav-link.active { background: #123E55; }
+body[data-role="Admin"] .sidebar .nav-link.active { background: #2A2A33; }
+
+body[data-role="Agent"] .sidebar .nav-link:hover { background: #E4EEF4; color: #123E55; }
+body[data-role="Admin"] .sidebar .nav-link:hover { background: #ECECEF; color: #2A2A33; }
+
+/* A three pixel band is the whole signal: cheap, and visible on a telephone
+   where the side navigation is collapsed and the heading is scrolled away. */
+.topbar { border-bottom: 3px solid var(--ochre); }
+body[data-role="Agent"] .topbar { border-bottom-color: #4E9AC4; }
+body[data-role="Admin"] .topbar { border-bottom-color: #C9761A; }
+body[data-role="Guest"] .topbar { border-bottom-color: transparent; }
+
+body[data-role="Admin"] .card-flat .card-header { letter-spacing: 0.02em; }
+
+/* ------------------------------------------------------------- own account */
+.topbar .who {
+  display: flex; align-items: center; gap: 0.55rem;
+  padding: 0.15rem 0.5rem 0.15rem 0.15rem; border-radius: 999px;
+  line-height: 1.15; font-size: 0.82rem;
+}
+.topbar .who:hover { background: rgba(255, 255, 255, 0.14); }
+.topbar .who small {
+  display: block; font-size: 0.68rem; color: var(--pale);
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+body[data-role="Admin"] .topbar .who small { color: #B9B9C4; }
+.avatar.sm {
+  flex: 0 0 28px; width: 28px; height: 28px; font-size: 0.66rem;
+  background: rgba(255, 255, 255, 0.22);
+}
+.avatar.avatar-lg {
+  flex: 0 0 52px; width: 52px; height: 52px; font-size: 1.05rem;
+}
+
+.profile-facts { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem;
+  margin: 0; font-size: 0.86rem; }
+.profile-facts dt { font-weight: 500; color: #7b8e90; padding: 0.3rem 0;
+  border-top: 1px solid var(--line); }
+.profile-facts dd { margin: 0; padding: 0.3rem 0; text-align: right;
+  color: var(--ink); font-weight: 600; border-top: 1px solid var(--line); }
+.profile-facts dt:first-of-type, .profile-facts dd:first-of-type { border-top: 0; }
+
+/* The password a form asks for to confirm the person is who they say is set
+   apart from the fields being changed, so it does not read as another one. */
+.confirm-box { background: var(--mist); border: 1px solid var(--pale);
+  border-radius: 10px; padding: 0.8rem 0.9rem; }
+.confirm-box .form-text { color: #5c7275; }
+
+/* ------------------------------------------------ roles and permissions */
+.matrix .perm-col { min-width: 20rem; }
+.matrix .role-col { width: 11rem; }
+.matrix .role-name { color: var(--ink); font-weight: 600; text-transform: none;
+  letter-spacing: 0; font-size: 0.92rem; }
+.matrix .role-sub { font-weight: 400; text-transform: none; letter-spacing: 0;
+  font-size: 0.72rem; color: #8fa3a5; }
+.matrix .perm-code { font-size: 0.72rem; color: #93A6A8; background: none;
+  padding: 0; }
+.matrix .group-row > td {
+  background: var(--mist); color: var(--ink); font-weight: 600;
+  font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.45rem 0.75rem;
+}
+.matrix .form-check-input { width: 1.15rem; height: 1.15rem; margin: 0; }
+.matrix .form-check-input:checked { background-color: var(--deep);
+  border-color: var(--deep); }
+.matrix .form-check-input:disabled { opacity: 1; background-color: #93A6A8;
+  border-color: #93A6A8; }
+.matrix .lock-note { font-size: 0.64rem; letter-spacing: 0.06em;
+  text-transform: uppercase; color: #93A6A8; margin-top: 0.15rem; }
+
+.role-brief { border-top: 1px solid var(--line); padding: 0.7rem 0; }
+.role-brief:first-of-type { border-top: 0; padding-top: 0; }
+
+/* ----------------------------------------------------------- the bell */
+.topbar .bell {
+  position: relative; display: inline-flex; align-items: center;
+  justify-content: center; width: 34px; height: 34px; border-radius: 50%;
+}
+.topbar .bell:hover { background: rgba(255, 255, 255, 0.14); }
+.bell-count {
+  position: absolute; top: -1px; right: -3px; min-width: 17px; height: 17px;
+  padding: 0 4px; border-radius: 9px; background: var(--ochre); color: #fff;
+  font-size: 0.64rem; font-weight: 700; line-height: 17px; text-align: center;
+}
+body[data-role="Agent"] .bell-count { background: #D1762A; }
+
+/* ---------------------------------------------------- notification list */
+.notice-list { list-style: none; margin: 0; padding: 0; }
+.notice { border-top: 1px solid var(--line); }
+.notice:first-child { border-top: 0; }
+.notice > a {
+  display: block; padding: 0.85rem 1rem; color: inherit; text-decoration: none;
+}
+.notice > a:hover { background: #F6FAFA; }
+.notice.unread { border-left: 3px solid var(--ochre); }
+.notice.unread .notice-title { font-weight: 600; }
+.notice-title { color: var(--ink); }
+.notice-body { font-size: 0.85rem; color: var(--body); margin-top: 0.1rem; }
+.notice-when { font-size: 0.76rem; color: #93A6A8; }
+
+/* ===================================================== the public pages
+   A visitor who has never seen this service needs to be told what it is
+   before being asked to sign into it. These pages carry their own chrome:
+   a navigation bar and a footer in place of the sidebar, and a wider
+   measure than the working screens, which are dense on purpose. */
+body.public { background: #fff; }
+
+.public-nav {
+  background: #fff; border-bottom: 1px solid var(--line);
+  padding: 0.75rem 0;
+}
+.public-nav .navbar-brand {
+  color: var(--ink); font-weight: 700; line-height: 1.1; font-size: 1.1rem;
+}
+.public-nav .navbar-brand small {
+  display: block; font-weight: 400; font-size: 0.68rem; color: #8fa3a5;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.public-nav .nav-link { color: var(--body); font-weight: 500; padding: 0.5rem 0.85rem; }
+.public-nav .nav-link:hover, .public-nav .nav-link.active { color: var(--ink); }
+.public-nav .nav-link.active { text-decoration: underline; text-underline-offset: 6px; }
+.btn-outline-ink { border-color: var(--ink); color: var(--ink); }
+.btn-outline-ink:hover { background: var(--ink); color: #fff; }
+
+.hero { padding: 3.5rem 0 3rem; background:
+  radial-gradient(900px 420px at 88% -10%, #E7F0EF 0%, rgba(231,240,239,0) 70%), #fff; }
+.hero-eyebrow { color: var(--ochre); font-size: 0.74rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.6rem; }
+.hero-title { color: var(--ink); font-weight: 700; font-size: 2.35rem;
+  line-height: 1.15; margin-bottom: 1rem; }
+.hero-lead { font-size: 1.05rem; line-height: 1.65; margin-bottom: 1.6rem;
+  max-width: 34rem; }
+.hero-note { font-size: 0.87rem; color: #7b8e90; }
+.hero-card { background: var(--ink); color: #DCE9E8; border-radius: 16px;
+  padding: 1.7rem 1.6rem; box-shadow: 0 22px 50px rgba(5, 35, 35, 0.22); }
+.hero-card-head { color: #fff; font-weight: 600; font-size: 0.78rem;
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+.flow { list-style: none; counter-reset: f; margin: 0; padding: 0; }
+.flow li { counter-increment: f; position: relative; padding-left: 2.4rem;
+  margin-bottom: 1rem; font-size: 0.92rem; line-height: 1.55; }
+.flow li:last-child { margin-bottom: 0; }
+.flow li::before {
+  content: counter(f); position: absolute; left: 0; top: 0;
+  width: 1.65rem; height: 1.65rem; border-radius: 50%;
+  background: var(--ochre); color: #fff; font-size: 0.78rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.flow strong { color: #fff; }
+
+.band { background: var(--ink); color: #fff; padding: 2.2rem 0 1.6rem; }
+.band-n { font-size: 2rem; font-weight: 700; color: #fff; line-height: 1.1; }
+.band-k { font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--pale); }
+.band-note { margin: 1.4rem 0 0; text-align: center; font-size: 0.76rem;
+  color: #8fb0ae; }
+
+.section { padding: 3.2rem 0; }
+.section-tint { background: var(--paper); border-block: 1px solid var(--line); }
+.section-title { color: var(--ink); font-weight: 600; font-size: 1.5rem;
+  margin-bottom: 0.5rem; }
+.section-lead { color: var(--body); max-width: 44rem; margin-bottom: 2rem; }
+
+.cat-card { background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  padding: 1.1rem 1.2rem; height: 100%; }
+.cat-unit { color: var(--ink); font-weight: 600; font-size: 0.95rem;
+  margin-bottom: 0.5rem; }
+.cat-list { list-style: none; margin: 0; padding: 0; }
+.cat-list li { font-size: 0.87rem; padding-left: 1rem; position: relative;
+  margin-bottom: 0.28rem; }
+.cat-list li::before { content: ""; position: absolute; left: 0; top: 0.52rem;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--pale); }
+
+.kb-card { display: block; background: #fff; border: 1px solid var(--line);
+  border-radius: 12px; padding: 1rem 1.1rem; text-decoration: none; height: 100%; }
+.kb-card:hover { border-color: var(--pale); box-shadow: 0 6px 20px rgba(5,35,35,.06); }
+.kb-title { color: var(--ink); font-weight: 600; margin-bottom: 0.2rem; }
+.kb-meta { font-size: 0.78rem; color: #93A6A8; }
+
+.cta { background: var(--sand); border: 1px solid #EADFCB; border-radius: 16px;
+  padding: 2rem; display: flex; flex-wrap: wrap; gap: 1.5rem;
+  align-items: center; justify-content: space-between; }
+.cta-title { color: var(--ink); font-weight: 600; font-size: 1.4rem;
+  margin-bottom: 0.3rem; }
+.cta-lead { color: var(--body); }
+
+.page-head { background: var(--ink); color: #DCE9E8; padding: 2.6rem 0 2.2rem; }
+.page-head h1 { color: #fff; font-weight: 700; font-size: 2rem; margin-bottom: 0.35rem; }
+.page-head p { margin: 0; color: var(--pale); }
+
+.plain-list { list-style: none; margin: 0 0 1rem; padding: 0; }
+.plain-list li { position: relative; padding-left: 1.3rem; margin-bottom: 0.5rem; }
+.plain-list li::before { content: ""; position: absolute; left: 0; top: 0.55rem;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--ochre); }
+
+.step-list { counter-reset: s; list-style: none; margin: 0 0 1rem; padding: 0; }
+.step-list li { counter-increment: s; position: relative; padding-left: 2.6rem;
+  margin-bottom: 1.1rem; line-height: 1.6; }
+.step-list li::before {
+  content: counter(s); position: absolute; left: 0; top: 0.05rem;
+  width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  background: var(--mist); color: var(--ink); font-weight: 700; font-size: 0.82rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.step-list strong, .plain-list strong { color: var(--ink); }
+
+.side-card { background: var(--paper); border: 1px solid var(--line);
+  border-radius: 12px; padding: 1.3rem 1.4rem; }
+.side-head { color: var(--ink); font-weight: 600; font-size: 0.78rem;
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.8rem; }
+
+.public-footer { background: var(--ink); color: #BFD4D2; padding: 2.8rem 0 1.8rem;
+  font-size: 0.88rem; }
+.foot-brand { color: #fff; font-weight: 700; font-size: 1.05rem; }
+.foot-head { color: #fff; font-weight: 600; font-size: 0.74rem;
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.7rem; }
+.foot-list { list-style: none; margin: 0; padding: 0; }
+.foot-list li { margin-bottom: 0.4rem; }
+.foot-list a { color: #BFD4D2; text-decoration: none; }
+.foot-list a:hover { color: #fff; text-decoration: underline; }
+.foot-rule { border-top: 1px solid rgba(255,255,255,.12); margin-top: 2rem;
+  padding-top: 1.2rem; font-size: 0.8rem; color: #8fb0ae; }
+
+/* A Bootstrap row carries a negative margin of half its gutter. At g-5 that
+   is 24px a side against the container's 12px of padding, so the row hangs
+   over the edge of the viewport once the columns stack. The wide gutter is
+   only wanted while they sit side by side. */
+@media (max-width: 991.98px) {
+  body.public .row.g-5 { --bs-gutter-x: 1.5rem; }
+}
+
+@media (max-width: 575.98px) {
+  .hero { padding: 2.2rem 0 2rem; }
+  .hero-title { font-size: 1.85rem; }
+  .section { padding: 2.2rem 0; }
+  .cta { padding: 1.4rem; }
+}

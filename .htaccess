@@ -1,0 +1,20 @@
+# The project folder is not the document root: public/ is. When the project is
+# dropped into the XAMPP htdocs directory this sends a request for
+# http://localhost/helpdesk/ into helpdesk/public/ so the application works
+# without configuring a virtual host first.
+#
+# The first rule stops anything already inside public/ from being rewritten
+# again, which would otherwise build public/public/... and loop.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^public/ - [L]
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<IfModule mod_dir.c>
+    DirectoryIndex index.php index.html
+</IfModule>
+
+Options -Indexes
